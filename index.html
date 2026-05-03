@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QUIZ-Game</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+
+  <div class="particles" id="particles"></div>
+
+
+  <div class="screen active" id="startScreen">
+    <div class="start-card">
+      <div class="logo-ring">
+        <img src="logo.png" alt="Quiz Logo" class="logo-icon" />
+      </div>
+      <h1 class="title">QUIZ TIME<span>
+      </p></span></h1>
+      <p class="subtitle">Test your knowledge across<br/>5 exciting categories</p>
+      <div class="stats-row">
+        <div class="stat"><span>10</span><small>Questions</small></div>
+        <div class="divider"></div>
+        <div class="stat"><span>30s</span><small>Per Round</small></div>
+        <div class="divider"></div>
+        <div class="stat"><span>5</span><small>Categories</small></div>
+      </div>
+      <button class="btn-primary" id="startBtn">Start Game <span class="btn-arrow">→</span></button>
+    </div>
+  </div>
+
+
+  <div class="screen" id="gameScreen">
+    <div class="game-header">
+      <div class="hud-left">
+        <div class="category-badge" id="categoryBadge">Science</div>
+      </div>
+      <div class="hud-center">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" width="60" height="60">
+            <circle class="ring-bg" cx="30" cy="30" r="24"/>
+            <circle class="ring-fill" id="timerRing" cx="30" cy="30" r="24"/>
+          </svg>
+          <span class="timer-text" id="timerText">30</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="score-display">
+          <small>Score</small>
+          <span id="scoreDisplay">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+      <span class="q-counter" id="qCounter">1 / 10</span>
+    </div>
+
+    <div class="question-area">
+      <div class="question-card" id="questionCard">
+        <p class="question-text" id="questionText">Loading question...</p>
+      </div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid">
+      <!-- Options injected by JS -->
+    </div>
+
+    <div class="streak-bar" id="streakBar"></div>
+  </div>
+
+  <div class="screen" id="resultScreen">
+    <div class="result-card">
+      <div class="trophy-wrap" id="trophyWrap">
+        <div class="trophy-glow"></div>
+        <div class="trophy-icon" id="trophyIcon">🏆</div>
+      </div>
+      <h2 class="result-title" id="resultTitle">Brilliant!</h2>
+      <div class="result-score-wrap">
+        <div class="result-score-circle">
+          <span class="result-score-num" id="resultScore">0</span>
+          <small>/ 10</small>
+        </div>
+      </div>
+      <p class="result-msg" id="resultMsg">Loading...</p>
+
+      <div class="result-stats">
+        <div class="rs"><span id="rsCorrect">0</span><small>Correct</small></div>
+        <div class="rs"><span id="rsWrong">0</span><small>Wrong</small></div>
+        <div class="rs"><span id="rsStreak">0</span><small>Best Streak</small></div>
+        <div class="rs"><span id="rsTime">0s</span><small>Avg Time</small></div>
+      </div>
+
+      <div class="confetti-area" id="confettiArea"></div>
+
+      <div class="result-actions">
+        <button class="btn-primary" id="playAgainBtn">Play Again 🎮</button>
+        <button class="btn-secondary" id="reviewBtn">Review Answers 📋</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="screen" id="reviewScreen">
+    <div class="review-header">
+      <button class="back-btn" id="backBtn">← Back</button>
+      <h2>Answer Review</h2>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+  </div>
+
+
+  <div class="feedback-flash" id="feedbackFlash"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
